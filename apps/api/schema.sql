@@ -26,24 +26,26 @@ CREATE TABLE restaurants (
     name TEXT NOT NULL,
     city TEXT NOT NULL,
     cuisine TEXT NOT NULL,
-    rating NUMERIC(2,1) NOT NULL,
-    is_open BOOLEAN NOT NULL DEFAULT TRUE,
-    distance_km NUMERIC(4,2) NOT NULL,
     description_raw TEXT NOT NULL,
-    description_sanitized TEXT NOT NULL
+    description_sanitized TEXT NOT NULL,
+    lat DOUBLE PRECISION NOT NULL,
+    lng DOUBLE PRECISION NOT NULL,
+    rating NUMERIC(2,1) NOT NULL,
+    open_hours TEXT NOT NULL DEFAULT '',
+    is_open BOOLEAN NOT NULL DEFAULT TRUE,
+    price_band TEXT NOT NULL DEFAULT ''
 );
 
 CREATE TABLE dishes (
     id TEXT PRIMARY KEY,
     restaurant_id TEXT NOT NULL REFERENCES restaurants(id) ON DELETE CASCADE,
     name TEXT NOT NULL,
-    is_veg BOOLEAN NOT NULL,
-    is_jain BOOLEAN NOT NULL,
-    is_egg BOOLEAN NOT NULL DEFAULT FALSE,
-    spice_level TEXT NOT NULL,
+    veg_type TEXT NOT NULL,
+    jain_friendly BOOLEAN NOT NULL DEFAULT FALSE,
+    spice_level TEXT NOT NULL DEFAULT '',
     allergens JSONB NOT NULL DEFAULT '[]'::jsonb,
-    price_inr INTEGER NOT NULL,
-    prep_time_min INTEGER NOT NULL,
+    price INTEGER NOT NULL,
+    prep_minutes INTEGER NOT NULL,
     rating NUMERIC(2,1) NOT NULL
 );
 
